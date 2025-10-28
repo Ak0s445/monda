@@ -1,0 +1,16 @@
+-- database: ../database.sqlite
+
+SELECT * FROM "employees";
+create table employees(
+    id integer not null primary key AUTOINCREMENT,
+    name varchar(50),
+    city varchar (50),
+    salary decimal
+);
+
+insert into employees
+(name, city, salary)
+values 
+("Czigány Árpád", "Miskolc", "405.5"),
+("Csonka Iren", "Szeged", 392.8),
+("Nagy Árpád", "Kijev", 300.5)

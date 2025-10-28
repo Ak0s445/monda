@@ -11,6 +11,9 @@ import java.sql.SQLException;
 //Ez a kód egy SQLite adatbázis-kapcsolatot hoz létre és bezárhatóvá teszi Java-ban.
 public class Sqlite  implements Database{
 
+    //Ez azt jelenti, hogy ez az osztály megvalósítja a Database nevű interface-t.
+//Vagyis minden Database-ben meghatározott metódust kötelezően implementál (megír).
+
     @Override
     public Connection connect() {
      try {
@@ -20,12 +23,18 @@ public class Sqlite  implements Database{
         return null;
      }
     }
+//Ez a fő metódus, amit akkor hívsz meg, ha csatlakozni szeretnél az adatbázishoz.
+//Meghívja a tryConnect() segédmetódust, ahol a tényleges kapcsolat történik.
+//Ha hiba történik (SQLException), akkor kiírja a hibát és null-t ad vissza.
+
+
+
     public Connection tryConnect()throws SQLException{
         String url = "jdbc:sqlite:database.sqlite";
-       DriverManager.getConnection(url);
-       return null;
+       return DriverManager.getConnection(url);
+
     }
-       
+       //Itt történik a valódi kapcsolat az SQLite adatbázissal.
     
 
     @Override
@@ -37,9 +46,17 @@ public class Sqlite  implements Database{
             System.err.println(e.getMessage());
         }
     }
+    //Ez egy másik „biztonságos” metódus:
+    //Meghívja a tryClose() függvényt, ami ténylegesen bezárja a kapcsolatot,
+
+
+
     private void tryClose(Connection conn) throws SQLException {
         conn.close();
     }
+    
+    //Ez zárja be ténylegesen az adatbázis-kapcsolatot.
+    //Ha a conn nem null és nyitva van, akkor bezárja; ha hiba történik, SQLException-t dob.
     
     
 }
