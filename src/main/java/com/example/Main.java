@@ -18,7 +18,15 @@ public class Main {
             "Csomo Imre", 
             "Hatvan", 
             new BigDecimal(397.2));
-            es.store(newemp);
+           // es.store(newemp);
+
+
+        Employee updatedemp = new Employee (
+            "Tank Aranka", 
+            "Hatvan", 
+            new BigDecimal(399.9));
+            es.update(updatedemp, 5);
+
 
         ArrayList<Employee> empList = es.index();
         empList.forEach((emp)-> {
