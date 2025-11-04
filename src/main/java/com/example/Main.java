@@ -26,7 +26,7 @@ public class Main {
             "Hatvan", 
             new BigDecimal(399.9));
             es.update(updatedemp, 5);
-        es.destroy(6);
+        //es.destroy(6);
 
         ArrayList<Employee> empList = es.index();
         empList.forEach((emp)-> {
