@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-public class EmployeeSource implements EmployAccessible {
+public class EmployeeSource implements Accessible<Employee> {
     Database database;
 
     public EmployeeSource(Database database) {
@@ -38,6 +38,7 @@ public class EmployeeSource implements EmployAccessible {
             emp.setCity(rs.getString("city"));
             emp.setSalary(rs.getBigDecimal("salary"));
             empList.add(emp);
+
         }
         database.close(conn);
 
@@ -96,9 +97,22 @@ public class EmployeeSource implements EmployAccessible {
     }
 
     @Override
-    public void destroy(int id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'destroy'");
+public void destroy(int id) {
+    try {
+        tryDestroy(id);
+    } catch (SQLException e) {
+        System.err.println(e.getMessage());
+    }
+}
+
+    private void tryDestroy(int id) throws SQLException {
+        Connection conn = database.connect();
+        String sql = "delete from employees where id=?";
+        
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, id);
+        ps.executeUpdate();
+        conn.close();
     }
     
 }
